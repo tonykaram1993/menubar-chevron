@@ -108,7 +108,10 @@ final class Chevron: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         let popover = NSPopover()
         popover.behavior = .transient
         popover.delegate = self
-        popover.contentViewController = NSHostingController(rootView: content)
+        let controller = NSHostingController(rootView: content)
+        popover.contentViewController = controller
+        // Without its size up front, macOS puts it in the wrong place and doesn't correct that.
+        popover.contentSize = controller.sizeThatFits(in: NSSize(width: 1000, height: 1000))
         self.popover = popover
         NSApp.activate()
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
@@ -131,7 +134,8 @@ final class Chevron: NSObject, NSApplicationDelegate, NSPopoverDelegate {
                 isOrderReady: ProtectedFile.order.isAccessible,
                 onAllowList: { [weak self] in self?.allow(.allowList) },
                 onOrder: { [weak self] in self?.allow(.order) },
-                onDone: { [weak self] in self?.setup?.close() }))
+                onDone: { [weak self] in self?.setup?.close() },
+                onQuit: { NSApp.terminate(nil) }))
         if setup == nil { window.center() }
         setup = window
         NSApp.activate()

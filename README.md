@@ -3,7 +3,7 @@
 Hides the menu bar icons you don't need behind a chevron, on macOS 27. Click the chevron to see them,
 click it again to hide them.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/list-dark.png"><img src="docs/list-light.png" alt="The menu bar with the hidden icons away and showing, and the list where each icon is Shown, Hidden or Off" width="440"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/list-dark.png"><img src="docs/list-light.png" alt="The menu bar with the hidden icons away and showing, and the list where each icon is Shown, Hidden or Off" width="470"></picture>
 
 <sub>Illustration with made-up apps.</sub>
 

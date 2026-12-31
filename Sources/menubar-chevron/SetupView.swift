@@ -7,6 +7,7 @@ struct SetupView: View {
     let onAllowList: () -> Void
     let onOrder: () -> Void
     let onDone: () -> Void
+    let onQuit: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -24,6 +25,8 @@ struct SetupView: View {
                     .foregroundStyle(.secondary)
                 step("Which icons are on", "To turn icons on and off", isReady: isAllowListReady, action: onAllowList)
                 step("The order of the icons", "To know what is left of the chevron", isReady: isOrderReady, action: onOrder)
+                Divider()
+                Button("Quit", action: onQuit)
             }
         }
         .fixedSize(horizontal: false, vertical: true)

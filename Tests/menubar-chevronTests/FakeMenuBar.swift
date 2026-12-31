@@ -10,6 +10,9 @@ final class FakeMenuBar: MenuBar {
     var isSettingsOpen = false
     var fails = false
     var writes = 0
+    var moves = 0
+    /// macOS puts icons back where they were.
+    var ignoresMoves = false
     /// What the next launch would find.
     var saved = IconManager.Memory()
 
@@ -49,7 +52,11 @@ final class FakeMenuBar: MenuBar {
 
     func items() -> [MenuBarItem] { all }
     func positions() -> [String: Double] { order }
-    func move(_ positions: [String: Double]) { order.merge(positions) { $1 } }
+
+    func move(_ positions: [String: Double]) {
+        moves += 1
+        if !ignoresMoves { order.merge(positions) { $1 } }
+    }
 
     func apply(_ changes: [Change]) -> Bool {
         guard !fails else { return false }

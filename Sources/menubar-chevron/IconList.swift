@@ -41,7 +41,7 @@ struct IconList: View {
             }
             .padding(.horizontal, 14).padding(.vertical, 10)
         }
-        .frame(width: 390)
+        .frame(width: 420)
     }
 
     private func section(_ title: String, _ items: [MenuBarItem]) -> some View {

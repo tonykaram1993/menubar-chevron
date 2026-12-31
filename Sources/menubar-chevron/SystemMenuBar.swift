@@ -32,31 +32,31 @@ final class SystemMenuBar: MenuBar {
     }
 
     private func appItems() -> [MenuBarItem] {
-        let names = positions().keys
-        return (allowList?.entries ?? [])
-            .compactMap { entry in
-                guard entry.id != ownID, !Self.skipped.contains(entry.id), let app = app(for: entry.id),
-                    Bundle(url: app)?.bundleIdentifier != ownID
-                else { return nil }
-                let owners = ([entry.id] + entry.owners).map(Self.ownerName)
-                let own = names.filter { name in owners.contains { name.hasPrefix("status:\($0)::") } }
-                return MenuBarItem(
-                    id: entry.id, name: Self.name(of: app), group: .app,
-                    positionNames: own.isEmpty ? ["status:\(owners.last ?? entry.id)::Item-0"] : own.sorted(),
-                    isOn: entry.isAllowed, value: entry.isAllowed ? 1 : 0, shownValue: 1)
+        let entries = (allowList?.entries ?? []).filter { entry in
+            guard entry.id != ownID, !Self.skipped.contains(entry.id), let app = app(for: entry.id) else { return false }
+            return Bundle(url: app)?.bundleIdentifier != ownID
+        }
+        // A program started from another app, such as a terminal, is listed under that app as well.
+        let names = Positions.names(
+            of: entries.filter(drawsItself) + entries.filter { !drawsItself($0) }, in: Array(positions().keys))
+        return entries
+            .map { entry in
+                MenuBarItem(
+                    id: entry.id, name: app(for: entry.id).map(Self.name) ?? entry.id, group: .app,
+                    positionNames: names[entry.id] ?? [], isOn: entry.isAllowed, value: entry.isAllowed ? 1 : 0,
+                    shownValue: 1)
             }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    private func drawsItself(_ entry: AllowList.Entry) -> Bool {
+        guard let app = app(for: entry.id)?.path else { return false }
+        return entry.owners.contains { $0 == entry.id || URL(string: $0)?.path.hasPrefix(app) == true }
     }
 
     private static func name(of app: URL) -> String {
         let name = FileManager.default.displayName(atPath: app.path)
         return name.hasSuffix(".app") ? String(name.dropLast(4)) : name
-    }
-
-    /// Positions name an app by its bundle ID, or by its program if it isn't signed by a known developer.
-    private static func ownerName(_ location: String) -> String {
-        guard let url = URL(string: location), url.isFileURL else { return location }
-        return url.lastPathComponent
     }
 
     /// The app behind an entry. Nil once it's deleted.

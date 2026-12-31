@@ -181,7 +181,11 @@ enum BuiltInItem: String, CaseIterable {
         static let id = "com.apple.weather.menu"
         static let app = "/System/Applications/Weather.app/Contents/Library/LoginItems/WeatherMenu.app"
 
-        static var isRunning: Bool { !NSRunningApplication.runningApplications(withBundleIdentifier: id).isEmpty }
+        static var isRunning: Bool {
+            // The list can still have one that just quit.
+            NSRunningApplication.runningApplications(withBundleIdentifier: id)
+                .contains { kill($0.processIdentifier, 0) == 0 }
+        }
 
         static func start() {
             if !isRunning { run("/usr/bin/open", "-g", "-j", app) }
@@ -191,6 +195,7 @@ enum BuiltInItem: String, CaseIterable {
             // Started at login, it comes back unless launchd lets go of it.
             run("/bin/launchctl", "bootout", "gui/\(getuid())/\(id)")
             NSRunningApplication.runningApplications(withBundleIdentifier: id).forEach { $0.terminate() }
+            for _ in 1...20 where isRunning { usleep(50_000) }
         }
 
         private static func run(_ path: String, _ arguments: String...) {
