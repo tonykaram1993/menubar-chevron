@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7B6CF6"/>
+      <stop offset="1" stop-color="#4334C8"/>
+    </linearGradient>
+  </defs>
+  <!-- macOS expects an 824-point tile with a clear margin around it. -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#tile)"/>
+  <!-- The hidden icons fade out left of the chevron, the shown one is solid. -->
+  <g fill="#FFFFFF">
+    <circle cx="236" cy="512" r="38" opacity="0.25"/>
+    <circle cx="358" cy="512" r="38" opacity="0.5"/>
+    <circle cx="788" cy="512" r="38"/>
+  </g>
+  <path d="M628 352L476 512L628 672" fill="none" stroke="#FFFFFF" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
