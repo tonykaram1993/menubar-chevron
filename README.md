@@ -12,7 +12,7 @@ click it again to hide them.
 Needs macOS 27 and the Swift command line tools.
 
 ```sh
-make install    # builds, copies to ~/Applications and starts it
+make install    # builds, copies to /Applications and starts it
 ```
 
 On the first launch it asks for two files that macOS protects: the list of icons that are on, and their

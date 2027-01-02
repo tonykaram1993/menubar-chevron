@@ -1,5 +1,5 @@
 APP = Menu Bar Chevron.app
-APPDIR ?= $(HOME)/Applications
+APPDIR ?= /Applications
 BIN = menubar-chevron
 ID = io.github.tonykaram1993.menubar-chevron
 
